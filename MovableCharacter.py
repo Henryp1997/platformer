@@ -1,14 +1,18 @@
 import pygame as pg
-from variables import *
+from variables import screen_x, screen_y, screen
 
-class movable_character():
-    def __init__(self):
-        self.x = 100
-        self.y = 641
-        # self.height = 30
-        # self.width = 30
-        self.width = 32
-        self.height = 64
+
+class MovableCharacter():
+    def __init__(
+        self,
+        x: int,
+        y: int,
+        width: int,
+        height: int,
+        sprite: str
+    ):
+        self.x, self.y = x, y
+        self.width, self.height = width, height
         self.speed = 6
         self.yspeed = 5
         self.yaccel = 0
@@ -21,7 +25,8 @@ class movable_character():
         self.time = [0, 0]
 
         self.rect = pg.Rect(self.x, self.y, self.width, self.height)
-        self.image = pg.image.load(f'{assets_path}/manic_miner.png').convert_alpha()
+        self.image = pg.image.load(sprite).convert_alpha()
+
 
     def move(self):
         key = pg.key.get_pressed()
@@ -31,6 +36,7 @@ class movable_character():
         if key[pg.K_RIGHT]:
             self.rect.move_ip(self.speed, 1)
             self.x += self.speed
+
     
     def jump(self):
         if self.state == 1: # on platform
@@ -44,6 +50,7 @@ class movable_character():
                 self.jumped_pos = 0
                 self.time = [0, 0]
 
+
     def check_wall_collide(self):
         hit_right_wall = self.x + self.width >= screen_x - 5
         if hit_right_wall:
@@ -53,6 +60,7 @@ class movable_character():
         if hit_left_wall:
             self.x = 5
             return
+
 
     def check_platform_collide(self, all_platforms):
         not_on_count = 0
@@ -91,15 +99,18 @@ class movable_character():
 
         return
 
+
     # def move_up_down(self):
     #     time_passed = self.time[1] - self.time[0]
     #     self.yaccel = self.accels[self.state]
     #     self.yspeed = time_passed * self.yaccel
     #     self.y += self.yspeed
 
+
     def move_up_down(self):
         self.yspeed = self.speeds[self.state]
         self.y += self.yspeed
+
 
     # def jump(self, platform_obj):
     #     key = pg.key.get_pressed()
@@ -120,21 +131,14 @@ class movable_character():
     #             start_jump = False
     #         self.draw_rect()
     
+
     def update_time(self):
         self.time[1] += 1
         if self.state == 1:
             # reset time calculations if not falling or jumping
             self.time = [0, 0]
 
+
     def draw_rect(self):
         # pg.draw.rect(screen, colours['RED'], pg.Rect((self.x, self.y), (self.width, self.height)))
         screen.blit(self.image, (self.x, self.y))
-
-class platform():
-    def __init__(self,x,y,width,height):
-        self.x = x
-        self.y = y
-        self.width = width
-        self.height = height
-    def draw_rect(self):
-        pg.draw.rect(screen, colours['BLUE'], pg.Rect((self.x, self.y), (self.width, self.height)))

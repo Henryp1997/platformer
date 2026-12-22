@@ -1,0 +1,1 @@
+class OutOfBoundsError(Exception): pass
